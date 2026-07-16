@@ -1,0 +1,591 @@
+@use '../../styles/variables' as *;
+
+.coin-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: $font-family-base;
+  color: #111;
+  background-color: #fff;
+
+  // ── 헤더 ──────────────────────────────────────────────────────
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 $spacing-lg;
+    background-color: #f5f5f7;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+  }
+
+  &__balance {
+    display: flex;
+    align-items: baseline;
+    gap: $spacing-sm;
+
+    &-label { font-size: $font-size-sm; color: #888; }
+    &-value  { font-size: $font-size-lg; color: #111; }
+  }
+
+  &__header-actions { display: flex; gap: $spacing-sm; }
+
+  &__header-btn {
+    height: 32px;
+    padding: 0 $spacing-md;
+    border: none;
+    border-radius: $radius-sm;
+    font-family: $font-family-base;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: filter $transition-fast, transform $transition-fast;
+
+    &:hover  { filter: brightness(1.15); }
+    &:active { transform: scale(0.96); }
+
+    &--deposit  { background-color: $color-primary; color: #fff; }
+    &--withdraw {
+      background-color: rgba(0, 0, 0, 0.06);
+      color: #111;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // ── 티커 ──────────────────────────────────────────────────────
+  &__ticker {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    height: 44px;
+    padding: 0 $spacing-lg;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    flex-shrink: 0;
+
+    &-name {
+      font-size: $font-size-md;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &-symbol {
+      font-size: 12px;
+      color: #888;
+      background: rgba(0,0,0,0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    &-price {
+      font-size: $font-size-lg;
+      color: #111;
+      letter-spacing: 0.02em;
+    }
+
+    &-change {
+      font-size: $font-size-sm;
+
+      &.up   { color: #26a69a; }
+      &.down { color: #ef5350; }
+    }
+
+    &-holding {
+      margin-left: auto;
+      font-size: 12px;
+      color: #888;
+    }
+  }
+
+  // ── 바디 ──────────────────────────────────────────────────────
+  &__body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  &__chart-area {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border-right: 1px solid rgba(0,0,0,0.07);
+  }
+
+  &__chart-container {
+    width: 100%;
+    height: 100%;
+
+    canvas { display: block; }
+  }
+
+  // ── 거래 패널 ─────────────────────────────────────────────────
+  &__panel-area {
+    width: 220px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    background-color: #fafafa;
+  }
+
+  // ── 현물/선물 마켓 탭 ─────────────────────────────────────────
+  &__market-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    flex-shrink: 0;
+  }
+
+  &__market-tab {
+    flex: 1;
+    height: 38px;
+    border: none;
+    background: transparent;
+    font-family: $font-family-base;
+    font-size: $font-size-sm;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color $transition-fast, border-color $transition-fast;
+
+    &:hover { color: #111; }
+
+    &--active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+    }
+  }
+
+  &__trading {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    padding: $spacing-sm;
+  }
+
+  // ── 탭 ────────────────────────────────────────────────────────
+  &__trade-tabs {
+    display: flex;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    flex-shrink: 0;
+  }
+
+  &__trade-tab {
+    flex: 1;
+    height: 36px;
+    border: none;
+    background: transparent;
+    font-family: $font-family-base;
+    font-size: $font-size-sm;
+    color: #888;
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast;
+
+    &:hover:not([class*="--buy"]):not([class*="--sell"]) {
+      background: rgba(0,0,0,0.04);
+    }
+
+    &--buy  { background: rgba(38,166,154,0.15); color: #26a69a; }
+    &--sell { background: rgba(239,83,80,0.15);  color: #ef5350; }
+  }
+
+  // ── 잔액/보유 행 ───────────────────────────────────────────────
+  &__trade-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px $spacing-xs;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+
+    &-label { font-size: 12px; color: #888; }
+    &-value { font-size: 12px; color: #111; text-align: right; }
+
+    &--secondary {
+      border-bottom: none;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      margin-top: $spacing-xs;
+    }
+  }
+
+  // ── 금액 입력 ──────────────────────────────────────────────────
+  &__trade-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &-label {
+      font-size: 12px;
+      color: #888;
+    }
+  }
+
+  &__trade-input-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__trade-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f0f0f0;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: $radius-sm;
+    padding: 0 8px;
+    transition: border-color $transition-fast;
+
+    &:focus-within { border-color: rgba($color-primary, 0.5); }
+  }
+
+  &__trade-currency {
+    font-size: $font-size-sm;
+    color: #888;
+    flex-shrink: 0;
+  }
+
+  &__trade-input {
+    flex: 1;
+    height: 36px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: $font-family-base;
+    font-size: $font-size-sm;
+    color: #111;
+    text-align: right;
+    min-width: 0;
+
+    &::placeholder { color: rgba(0, 0, 0, 0.25); }
+  }
+
+  &__trade-preview {
+    font-size: 11px;
+    color: #888;
+    text-align: right;
+    padding: 0 $spacing-xs;
+  }
+
+  &__trade-error {
+    font-size: 11px;
+    color: #ef5350;
+    margin: 0;
+    padding: 0 $spacing-xs;
+  }
+
+  // ── 평단가 / 평가손익 ──────────────────────────────────────────
+  &__trade-avg {
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding-top: $spacing-xs;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__trade-pnl {
+    font-size: 12px;
+    text-align: right;
+
+    &--up   { color: #26a69a; }
+    &--down { color: #ef5350; }
+  }
+
+  // ── 거래 버튼 ──────────────────────────────────────────────────
+  &__trade-btn {
+    height: 44px;
+    width: 100%;
+    border: none;
+    border-radius: $radius-sm;
+    font-family: $font-family-base;
+    font-size: $font-size-md;
+    cursor: pointer;
+    margin-top: $spacing-xs;
+    transition: filter $transition-fast, transform $transition-fast;
+
+    &--buy  { background: #26a69a; color: #fff; }
+    &--sell { background: #ef5350; color: #fff; }
+
+    &:not(&--off):hover  { filter: brightness(1.1); }
+    &:not(&--off):active { transform: scale(0.98); }
+
+    &--off { opacity: 0.3; cursor: not-allowed; }
+  }
+
+  // ── 전액 버튼 (공통) ───────────────────────────────────────────
+  &__full-btn {
+    height: 36px;
+    padding: 0 8px;
+    background: rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: $radius-sm;
+    color: #888;
+    font-family: $font-family-base;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background $transition-fast, color $transition-fast;
+
+    &:hover { background: rgba(0,0,0,0.08); color: #111; }
+  }
+
+  // ── 모달 오버레이 ──────────────────────────────────────────────
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0);
+    border-radius: 0 0 12px 12px;
+    z-index: 30;
+    transition: background 0.26s ease;
+
+    &--visible { background: rgba(0,0,0,0.35); }
+  }
+
+  &__modal {
+    width: 360px;
+    background: #fff;
+    border-radius: $radius-md;
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: $spacing-lg;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    opacity: 0;
+    transform: scale(0.91) translateY(12px);
+    transition: opacity 0.26s cubic-bezier(0.4,0,0.2,1), transform 0.26s cubic-bezier(0.4,0,0.2,1);
+
+    &--visible { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  &__modal-title {
+    font-size: $font-size-lg;
+    color: #111;
+    margin: 0;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  &__modal-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__modal-info-label { font-size: $font-size-sm; color: #888; }
+  &__modal-info-value { font-size: $font-size-md; color: #111; }
+
+  &__modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__modal-field-label { font-size: $font-size-sm; color: #888; }
+
+  &__modal-input-row { display: flex; gap: $spacing-sm; }
+
+  &__modal-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f0f0;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: $radius-sm;
+    padding: 0 $spacing-sm;
+    transition: border-color $transition-fast;
+
+    &:focus-within { border-color: rgba($color-primary, 0.55); }
+  }
+
+  &__modal-currency { font-size: $font-size-md; color: #888; flex-shrink: 0; }
+
+  &__modal-input {
+    flex: 1;
+    height: 40px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: $font-family-base;
+    font-size: $font-size-md;
+    color: #111;
+    text-align: right;
+
+    &::placeholder { color: rgba(0, 0, 0, 0.25); }
+  }
+
+  &__modal-error { font-size: 12px; color: #ef5350; margin: 0; }
+
+  &__confirm-btn {
+    height: 44px;
+    width: 100%;
+    border: none;
+    border-radius: $radius-sm;
+    font-family: $font-family-base;
+    font-size: $font-size-md;
+    cursor: pointer;
+    transition: filter $transition-fast, transform $transition-fast;
+
+    &--deposit  { background: $color-primary; color: #fff; }
+    &--withdraw { background: #e05252; color: #fff; }
+
+    &:not(&--disabled):hover  { filter: brightness(1.1); }
+    &:not(&--disabled):active { transform: scale(0.98); }
+
+    &--disabled { opacity: 0.3; cursor: not-allowed; }
+  }
+
+  // ── 레버리지 선택 ──────────────────────────────────────────────
+  &__leverage {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__leverage-btns {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__leverage-btn {
+    flex: 1;
+    height: 28px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: $radius-sm;
+    background: transparent;
+    font-family: $font-family-base;
+    font-size: 11px;
+    color: #888;
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    &:hover { background: rgba(0,0,0,0.05); color: #111; }
+
+    &--active {
+      background: rgba($color-primary, 0.12);
+      border-color: rgba($color-primary, 0.4);
+      color: $color-primary;
+    }
+  }
+
+  // ── 선물 미리보기 ──────────────────────────────────────────────
+  &__futures-preview {
+    background: rgba(0,0,0,0.03);
+    border-radius: $radius-sm;
+    padding: 8px $spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__futures-preview-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #888;
+
+    span:last-child { color: #111; }
+  }
+
+  // ── 보유 포지션 목록 ───────────────────────────────────────────
+  &__positions {
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: $spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__positions-title {
+    font-size: 12px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__positions-count {
+    background: rgba($color-primary, 0.12);
+    color: $color-primary;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  // ── 포지션 카드 ────────────────────────────────────────────────
+  &__position {
+    background: rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: $radius-sm;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__position-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__position-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+
+    &--long  { background: rgba(38,166,154,0.15); color: #26a69a; }
+    &--short { background: rgba(239,83,80,0.15);  color: #ef5350; }
+  }
+
+  &__position-margin {
+    font-size: 11px;
+    color: #888;
+    flex: 1;
+  }
+
+  &__position-close {
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 4px;
+    background: transparent;
+    font-family: $font-family-base;
+    font-size: 11px;
+    color: #888;
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast;
+
+    &:hover { background: rgba(239,83,80,0.12); color: #ef5350; border-color: #ef5350; }
+  }
+
+  &__position-prices {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #111;
+  }
+
+  &__position-label { color: #888; }
+
+  &__position-pnl {
+    font-size: 13px;
+
+    &.up   { color: #26a69a; }
+    &.down { color: #ef5350; }
+  }
+
+  &__position-pct { font-size: 11px; opacity: 0.8; }
+
+  // ── 공용 색상 유틸 ─────────────────────────────────────────────
+  .color-up   { color: #26a69a; }
+  .color-down { color: #ef5350; }
+}

@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+
+.browser-window {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition:
+    opacity       0.25s ease,
+    top    0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    left   0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    width  0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    transform     0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &__titlebar {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    height: 44px;
+    padding: 0 $spacing-md;
+    background-color: #ececec;
+    flex-shrink: 0;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    cursor: grab;
+    &:active { cursor: grabbing; }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__btn {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: filter $transition-fast;
+    &:hover { filter: brightness(0.85); }
+    &--close    { background-color: #FF5F57; }
+    &--minimize { background-color: #FFBD2E; }
+    &--maximize { background-color: #28CA41; }
+  }
+
+  &__url-input {
+    flex: 1;
+    height: 26px;
+    padding: 0 $spacing-sm;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+    color: #333;
+    font-family: $font-family-base;
+    font-size: $font-size-sm;
+    outline: none;
+    cursor: default;
+    &:focus { border-color: rgba($color-primary, 0.5); }
+  }
+
+  &__content {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 0 0 12px 12px;
+    overflow: auto;
+    min-height: 0;
+  }
+}

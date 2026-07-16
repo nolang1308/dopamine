@@ -1,0 +1,239 @@
+@use '../styles/variables' as *;
+
+$panel-w: 224px;
+$tab-w:   32px;
+
+@keyframes slot-appear {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+.inv-panel {
+  position: absolute;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  transform: translateX(-$panel-w);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+
+  &--open {
+    transform: translateX(0);
+  }
+
+  // ── 패널 본체 ─────────────────────────────────
+  &__body {
+    width: $panel-w;
+    background: rgba(18, 18, 22, 0.92);
+    //border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+    padding: 16px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  &__title {
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 2px;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__count {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 1px;
+  }
+
+  // ── 슬롯 그리드 ──────────────────────────────
+  &__slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__slot {
+    aspect-ratio: 1;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+
+    &--filled {
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+
+      &:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    &--selected {
+      border-color: rgba(255, 255, 255, 0.6) !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+  }
+
+  // ── 사용 버튼 오버레이 ────────────────────────
+  &__use-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    border: none;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 15px;
+    font-family: $font-family-base;
+    letter-spacing: 2px;
+    cursor: pointer;
+    z-index: 5;
+    animation: use-btn-in 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes use-btn-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  &__slot-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    animation: slot-appear 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+  }
+
+  &__slot-glyph {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  &__slot-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  &__slot-name {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    padding: 0 4px;
+    word-break: keep-all;
+  }
+
+  &__slot-empty {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.15);
+    letter-spacing: 1px;
+  }
+
+  // ── 아이템 툴팁 ──────────────────────────────
+  &__tooltip {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+    background: rgba(15, 15, 25, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 160px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    animation: tooltip-in 0.12s ease;
+  }
+
+  &__tooltip-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  &__tooltip-desc {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+
+  @keyframes tooltip-in {
+    from { opacity: 0; transform: translateY(-50%) translateX(-4px); }
+    to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+
+  // ── 탭 버튼 (드래그 핸들 겸 토글) ────────────
+  &__tab {
+    margin-left: -1px;
+    width: $tab-w+1;
+    height: 60px;
+    flex-shrink: 0;
+    background: rgba(18, 18, 22, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 22px;
+    font-family: $font-family-base;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.15s, color 0.15s;
+    line-height: 1;
+    z-index: 1;
+
+    &:hover {
+      //background: rgba(255, 255, 255, 0.1);
+      //color: rgba(255, 255, 255, 1);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+}

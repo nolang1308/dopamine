@@ -1,0 +1,150 @@
+@use '../styles/variables' as *;
+
+.ending-page {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+
+  &--visible {
+    opacity: 1;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 48px 40px;
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+  }
+
+  &__image {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  &__image-placeholder {
+    width: 320px;
+    height: 320px;
+    background: #e8e8e8;
+    border-radius: 20px;
+  }
+
+  &__title {
+    font-size: 52px;
+    color: #1a1a1a;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+
+  &__desc {
+    font-size: 26px;
+    color: #444;
+    margin: 0;
+    letter-spacing: 1px;
+  }
+
+  &__stats {
+    width: 420px;
+    background: #f2f2f2;
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__stats-title {
+    font-size: 18px;
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  &__stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+
+    &--earn &__stat-value { color: #1a7a3a; }
+    &--loss &__stat-value { color: #c0392b; }
+  }
+
+  &__stat-label { color: #333; }
+  &__stat-value { font-size: 18px; letter-spacing: 0.5px; }
+
+  &__log {
+    width: 560px;
+    background: #f2f2f2;
+    border-radius: 16px;
+    padding: 20px 28px;
+  }
+
+  &__log-title {
+    font-size: 16px;
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  &__log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+  }
+
+  &__log-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  &__log-label {
+    color: #555;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__log-amount {
+    font-size: 13px;
+    white-space: nowrap;
+    color: #888;
+
+    &--earn { color: #1a7a3a; }
+    &--loss { color: #c0392b; }
+  }
+
+}

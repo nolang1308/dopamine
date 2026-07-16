@@ -1,0 +1,30 @@
+@use '../styles/variables' as *;
+
+.day-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 8000;
+  pointer-events: none;
+  animation: day-overlay-fade 2.4s ease forwards;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, transparent 70%);
+
+  &__text {
+    font-size: 120px;
+    color: $color-text;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-shadow:
+      0 0 60px rgba(108, 99, 255, 0.6),
+      0 0 120px rgba(108, 99, 255, 0.2);
+  }
+}
+
+@keyframes day-overlay-fade {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  65%  { opacity: 1; }
+  100% { opacity: 0; }
+}

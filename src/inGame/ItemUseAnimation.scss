@@ -1,0 +1,72 @@
+.item-use-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.item-use-img {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  transform: translate(-50%, -50%);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &--vibrate {
+    opacity: 0;
+    animation: item-appear-vibrate 1.8s ease forwards;
+  }
+
+  &--pop {
+    will-change: transform;
+    animation: item-pop 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  }
+
+  &--fly {
+    /* opacity는 transform 도착 직전에 시작해서 함께 끝남 */
+    transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease 0.36s;
+  }
+}
+
+.item-use-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 80px;
+}
+
+// ── 나타나기 + 진동 (단일 애니메이션) ────────────────────
+@keyframes item-appear-vibrate {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+  28%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  // 진동 5사이클
+  35%  { transform: translate(calc(-50% - 7px), calc(-50% - 4px)) scale(1) rotate(-3deg); }
+  42%  { transform: translate(calc(-50% + 7px), calc(-50% + 4px)) scale(1) rotate(3deg); }
+  49%  { transform: translate(calc(-50% - 6px), calc(-50% + 4px)) scale(1) rotate(-2.5deg); }
+  56%  { transform: translate(calc(-50% + 6px), calc(-50% - 4px)) scale(1) rotate(2.5deg); }
+  63%  { transform: translate(calc(-50% - 5px), calc(-50% - 3px)) scale(1) rotate(-2deg); }
+  70%  { transform: translate(calc(-50% + 5px), calc(-50% + 3px)) scale(1) rotate(2deg); }
+  77%  { transform: translate(calc(-50% - 3px), calc(-50% + 2px)) scale(1) rotate(-1.5deg); }
+  84%  { transform: translate(calc(-50% + 3px), calc(-50% - 2px)) scale(1) rotate(1.5deg); }
+  91%  { transform: translate(calc(-50% - 2px), calc(-50% - 1px)) scale(1) rotate(-1deg); }
+  98%  { transform: translate(calc(-50% + 2px), calc(-50% + 1px)) scale(1) rotate(1deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+// ── 팡! (transform only — GPU composited, no filter jank) ──
+@keyframes item-pop {
+  0%   { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
+  35%  { transform: translate(-50%, -50%) scale(2.1);  opacity: 1; }
+  65%  { transform: translate(-50%, -50%) scale(1.55); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.1);  opacity: 1; }
+}

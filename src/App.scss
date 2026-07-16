@@ -1,0 +1,27 @@
+@use './styles/variables' as *;
+
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: $color-background;
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  &__overlay--white {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 9999;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+}

@@ -1,0 +1,740 @@
+@use '../../styles/variables' as *;
+
+$green:      #00c853;
+$green-dim:  #1b4d2e;
+$green-glow: rgba(0, 200, 83, 0.18);
+$red:        #ff1744;
+$bg:         #060808;
+$bg2:        #0b0f0b;
+$border:     #152115;
+
+@keyframes dw-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes dw-spin-r {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes dw-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dw-glow-pulse {
+  0%, 100% { text-shadow: 0 0 8px $green, 0 0 24px rgba(0,200,83,0.4); }
+  50%       { text-shadow: 0 0 16px $green, 0 0 48px rgba(0,200,83,0.7); }
+}
+@keyframes dw-scan {
+  from { background-position: 0 0; }
+  to   { background-position: 0 100%; }
+}
+
+.dw-browser {
+  width: 100%;
+  height: 100%;
+  background: $bg;
+  color: $green;
+  font-family: $font-family-base;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+
+  // ── 스캔라인 ───────────────────────────────────
+  &__scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.18) 3px,
+      rgba(0, 0, 0, 0.18) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  // ── 부팅 화면 ──────────────────────────────────
+  &--boot {
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    padding: 32px;
+  }
+
+  &__boot-logo {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__boot-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid $green;
+
+    &:nth-child(1) {
+      width: 80px; height: 80px;
+      opacity: 0.9;
+      animation: dw-spin 2s linear infinite;
+      border-top-color: transparent;
+      border-left-color: transparent;
+    }
+    &--2 {
+      width: 56px; height: 56px;
+      opacity: 0.5;
+      animation: dw-spin-r 1.4s linear infinite;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+    }
+    &--3 {
+      width: 32px; height: 32px;
+      opacity: 0.3;
+      animation: dw-spin 0.9s linear infinite;
+      border-left-color: transparent;
+    }
+  }
+
+  &__boot-log {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 360px;
+  }
+
+  &__boot-line {
+    margin: 0;
+    font-size: 18px;
+    color: $green;
+    animation: dw-fade-in 0.2s ease forwards;
+    letter-spacing: 0.04em;
+
+    &--active { opacity: 0.5; }
+    &--warn {
+      color: $red;
+      text-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
+    }
+  }
+
+  &__boot-prompt {
+    color: $green-dim;
+    margin-right: 6px;
+  }
+
+  // ── 주소창 ─────────────────────────────────────
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: $bg2;
+    border-bottom: 1px solid $border;
+    flex-shrink: 0;
+  }
+
+  &__tor-badge {
+    font-size: 16px;
+    font-weight: bold;
+    color: $bg;
+    background: $green;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  &__addr-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0e110e;
+    border: 1px solid $border;
+    border-radius: 4px;
+    padding: 4px 10px;
+  }
+
+  &__addr-lock {
+    color: $green;
+    opacity: 0.6;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  &__addr-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: $green;
+    font-family: inherit;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+  }
+
+  &__node-info {
+    font-size: 16px;
+    color: $green-dim;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  &__home-btn {
+    background: none;
+    border: none;
+    color: $green-dim;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.12s;
+    &:hover { color: $green; }
+  }
+
+  // ── 새 탭 페이지 ───────────────────────────────
+  &__newtab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 32px;
+  }
+
+  &__nt-logo {
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: $green;
+    animation: dw-glow-pulse 3s ease-in-out infinite;
+  }
+
+  &__nt-logo-accent {
+    color: darken($green, 15%);
+  }
+
+  &__nt-cursor {
+    display: inline-block;
+    width: 24px;
+    font-weight: 300;
+  }
+
+  &__nt-sub {
+    font-size: 18px;
+    color: $green-dim;
+    letter-spacing: 4px;
+    margin: -16px 0 0;
+  }
+
+  &__nt-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+    background: #0e110e;
+    border: 1px solid $green-dim;
+    border-radius: 28px;
+    padding: 12px 20px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus-within {
+      border-color: $green;
+      box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.12), 0 0 20px rgba(0, 200, 83, 0.08);
+    }
+  }
+
+  &__nt-search-icon {
+    color: $green-dim;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  &__nt-search {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: $green;
+    font-family: inherit;
+    font-size: 21px;
+
+    &::placeholder { color: $green-dim; }
+  }
+
+  &__nt-shortcuts {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__nt-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 72px;
+    padding: 12px 8px;
+    background: $bg2;
+    border: 1px solid $border;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:hover {
+      border-color: $green-dim;
+      background: #0d160d;
+    }
+  }
+
+  &__nt-shortcut-icon {
+    font-size: 28px;
+    color: $green;
+    opacity: 0.7;
+  }
+
+  &__nt-shortcut-label {
+    font-size: 17px;
+    color: $green-dim;
+  }
+
+  // ── 본문 ───────────────────────────────────────
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: $bg; }
+    &::-webkit-scrollbar-thumb { background: $green-dim; border-radius: 2px; }
+  }
+
+  // ── 경고 배너 ──────────────────────────────────
+  &__alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 23, 68, 0.08);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    color: $red;
+    font-size: 17px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    line-height: 1.5;
+  }
+
+  &__alert-icon {
+    font-size: 24px;
+    font-weight: 900;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  // ── 히어로 헤더 ────────────────────────────────
+  &__hero {
+    text-align: center;
+    padding: 16px 0 8px;
+  }
+
+  &__site-name {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: $green;
+    margin: 0 0 6px;
+    animation: dw-glow-pulse 3s ease-in-out infinite;
+  }
+
+  &__blink {
+    display: inline-block;
+    width: 18px;
+    text-align: left;
+  }
+
+  &__site-sub {
+    font-size: 17px;
+    color: $green-dim;
+    letter-spacing: 3px;
+    margin: 0 0 14px;
+  }
+
+  &__stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 17px;
+    color: $green-dim;
+
+    b { color: $green; }
+  }
+
+  // ── 카테고리 그리드 ────────────────────────────
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  &__card {
+    background: $bg2;
+    border: 1px solid $border;
+    padding: 14px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    border-radius: 2px;
+
+    &:hover {
+      border-color: $green;
+      background: #0d160d;
+      box-shadow: 0 0 12px $green-glow, inset 0 0 8px $green-glow;
+    }
+  }
+
+  &__card-glyph {
+    font-size: 26px;
+    margin-bottom: 2px;
+    color: $green;
+    opacity: 0.7;
+  }
+
+  &__card-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-bottom: 2px;
+  }
+
+  &__card-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: $green;
+  }
+
+  &__card-desc {
+    font-size: 16px;
+    color: $green-dim;
+    line-height: 1.5;
+  }
+
+  &__card-count {
+    font-size: 16px;
+    color: darken($green-dim, 10%);
+    margin-top: 4px;
+  }
+
+  &__card-price {
+    font-size: 17px;
+    font-weight: 700;
+    color: $green;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  // ── 최근 활동 피드 ─────────────────────────────
+  &__feed {
+    border-top: 1px solid $border;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__feed-title {
+    font-size: 17px;
+    color: $green-dim;
+    margin: 0 0 4px;
+    letter-spacing: 1px;
+  }
+
+  &__feed-line {
+    margin: 0;
+    font-size: 17px;
+    color: darken($green-dim, 5%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__feed-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: $green;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  // ── 툴바 지갑 ──────────────────────────────────
+  &__wallet {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: 4px;
+  }
+
+  &__wallet-bal {
+    font-size: 16px;
+    color: $green;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  &__deposit-btn {
+    font-family: $font-family-base;
+    font-size: 16px;
+    padding: 3px 10px;
+    background: rgba(0, 200, 83, 0.12);
+    border: 1px solid rgba(0, 200, 83, 0.4);
+    border-radius: 4px;
+    color: $green;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+
+    &:hover {
+      background: rgba(0, 200, 83, 0.22);
+      border-color: $green;
+    }
+  }
+}
+
+// ── 입금 모달 ────────────────────────────────────
+.dw-deposit-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+
+  &--visible { opacity: 1; }
+}
+
+.dw-deposit {
+  width: 400px;
+  background: #060e06;
+  border: 1px solid rgba(0, 200, 83, 0.3);
+  box-shadow: 0 0 40px rgba(0, 200, 83, 0.1), inset 0 0 60px rgba(0, 0, 0, 0.6);
+  font-family: $font-family-base;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(0, 200, 83, 0.2);
+    background: rgba(0, 200, 83, 0.05);
+  }
+
+  &__header-label {
+    font-size: 15px;
+    color: $green;
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  &__header-id {
+    font-size: 14px;
+    color: $green-dim;
+  }
+
+  &__body {
+    padding: 20px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+
+    &-label { color: $green-dim; }
+    &-val {
+      color: $green;
+      font-weight: 700;
+      &--green { color: $green; }
+    }
+  }
+
+  &__input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(0, 200, 83, 0.35);
+    background: rgba(0, 200, 83, 0.04);
+    padding: 10px 14px;
+    margin-top: 4px;
+
+    &:focus-within {
+      border-color: $green;
+      box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.1);
+    }
+  }
+
+  &__input-prefix {
+    font-size: 20px;
+    color: $green;
+    opacity: 0.6;
+  }
+
+  &__input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: $green;
+    font-family: $font-family-base;
+    font-size: 22px;
+    letter-spacing: 1px;
+
+    &::placeholder { color: $green-dim; opacity: 0.5; }
+  }
+
+  &__error {
+    margin: -6px 0 0;
+    font-size: 15px;
+    color: $red;
+  }
+
+  &__warning {
+    font-size: 15px;
+    color: $red;
+    opacity: 0.75;
+    line-height: 1.6;
+    border-left: 2px solid rgba(255, 23, 68, 0.4);
+    padding-left: 10px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(0, 200, 83, 0.15);
+  }
+
+  &__btn {
+    flex: 1;
+    padding: 14px;
+    font-family: $font-family-base;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: 1px;
+
+    &--cancel {
+      background: rgba(255, 255, 255, 0.04);
+      color: $green-dim;
+      border-right: 1px solid rgba(0, 200, 83, 0.15);
+      &:hover { background: rgba(255, 255, 255, 0.08); }
+    }
+
+    &--confirm {
+      background: rgba(0, 200, 83, 0.12);
+      color: $green;
+      &:hover:not(:disabled) { background: rgba(0, 200, 83, 0.22); }
+    }
+
+    &--disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  &--confirm &__body {
+    text-align: center;
+  }
+
+  &__confirm-text {
+    margin: 0;
+    font-size: 20px;
+    color: $green;
+    line-height: 1.8;
+  }
+
+  &__confirm-warn {
+    display: block;
+    font-size: 16px;
+    color: $red;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+
+  &__row-val--red  { color: $red !important; }
+  &__row-val--green { color: $green !important; }
+}
+
+// ── 구매 모달 아이템 카드 ─────────────────────────
+.dw-buy {
+  &__item-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(0, 200, 83, 0.06);
+    border: 1px solid rgba(0, 200, 83, 0.2);
+    padding: 12px 14px;
+    margin-bottom: 4px;
+  }
+
+  &__item-glyph {
+    font-size: 36px;
+    flex-shrink: 0;
+    color: $green;
+    opacity: 0.8;
+  }
+
+  &__item-icon {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__item-name {
+    font-size: 20px;
+    color: $green;
+    font-weight: 700;
+  }
+
+  &__item-desc {
+    font-size: 15px;
+    color: $green-dim;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,115 @@
+@use '../styles/variables' as *;
+
+.mail-quest-bar {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120%);
+  z-index: 600;
+  transition: transform 0.38s cubic-bezier(0.34, 1.2, 0.64, 1);
+  pointer-events: none;
+
+  &--visible {
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13), 0 0 0 1px rgba(0, 0, 0, 0.07);
+    white-space: nowrap;
+    font-family: $font-family-base;
+    font-size: $font-size-md;
+    overflow: hidden;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+
+    &--done {
+      background: #f0fdf4;
+      box-shadow: 0 6px 24px rgba(40, 180, 100, 0.15), 0 0 0 1px rgba(40, 180, 100, 0.2);
+    }
+  }
+
+  &__progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.07);
+    flex-shrink: 0;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: $color-primary;
+    transition: background 0.3s ease;
+
+    &--done {
+      background: #22c55e;
+    }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px 16px;
+    opacity: 1;
+    transition: opacity 0.18s ease;
+
+    &--hidden {
+      opacity: 0;
+    }
+  }
+
+  &__icon {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  &__path {
+    color: #111;
+    font-weight: 600;
+  }
+
+  &__arrow {
+    color: #aaa;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  &__email {
+    color: $color-primary;
+    font-weight: 600;
+  }
+
+  &__sep {
+    width: 1px;
+    height: 14px;
+    background: rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+
+  &__reward {
+    color: $color-primary;
+    font-weight: 700;
+    font-size: $font-size-md;
+
+    &--done {
+      color: #22c55e;
+    }
+  }
+
+  &__check {
+    color: #22c55e;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &__done-text {
+    color: #166534;
+    font-weight: 600;
+  }
+}

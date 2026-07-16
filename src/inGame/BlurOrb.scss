@@ -1,0 +1,15 @@
+.blur-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0) 60%, transparent 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  mask-image: radial-gradient(circle, black 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 100%);
+  pointer-events: none;
+}

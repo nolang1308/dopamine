@@ -1,0 +1,235 @@
+@use '../styles/variables' as *;
+
+.slot-select {
+  width: 100vw;
+  height: 100vh;
+  background: $color-background;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+
+  &--visible { opacity: 1; }
+
+  &__title {
+    font-size: 48px;
+    color: $color-text;
+    letter-spacing: 0.1em;
+  }
+
+  &__slots {
+    display: flex;
+    gap: 24px;
+  }
+
+  &__slot {
+    position: relative;
+    width: 260px;
+    min-height: 200px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 28px 20px;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+
+    &:hover:not(&--loading) {
+      border-color: rgba(108, 99, 255, 0.5);
+      background: rgba(108, 99, 255, 0.08);
+      transform: translateY(-4px);
+    }
+
+    &--used {
+      border-color: rgba(108, 99, 255, 0.3);
+    }
+
+    &--loading {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &--gameover {
+      border-color: rgba(200, 50, 50, 0.4);
+      overflow: hidden;
+
+      &:hover:not(&--loading) {
+        border-color: rgba(200, 50, 50, 0.7);
+        background: rgba(200, 50, 50, 0.06);
+      }
+    }
+  }
+
+  &__gameover-stamp {
+    background: #FFFFFF;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: rgba(220, 60, 60, 0.75);
+    letter-spacing: 0.04em;
+    transform: rotate(-25deg);
+    pointer-events: none;
+    border: 3px solid rgba(220, 60, 60, 0.5);
+    border-radius: 6px;
+    padding: 4px 10px;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    white-space: nowrap;
+    text-shadow: 0 0 8px rgba(220, 60, 60, 0.3);
+  }
+
+  &__slot-num {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  &__slot-new {
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.08em;
+  }
+
+  &__slot-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  &__slot-gametime {
+    font-size: 22px;
+    color: $color-text;
+    letter-spacing: 0.04em;
+  }
+
+  &__slot-assets {
+    font-size: 18px;
+    color: #7b3fff;
+    font-weight: 700;
+  }
+
+  &__slot-bond {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  &__slot-savedat {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.25);
+    margin-top: 4px;
+  }
+
+  &__delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: $font-family-base;
+    font-size: 12px;
+    color: rgba(255, 100, 100, 0.5);
+    background: none;
+    border: 1px solid rgba(255, 100, 100, 0.2);
+    border-radius: 6px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+
+    &:hover {
+      color: #ff6464;
+      border-color: rgba(255, 100, 100, 0.5);
+      background: rgba(255, 100, 100, 0.08);
+    }
+
+    &--confirm {
+      color: #ff3b30;
+      border-color: #ff3b30;
+      background: rgba(255, 59, 48, 0.12);
+    }
+  }
+
+  &__modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  &__modal {
+    background: #14141f;
+    border: 1px solid rgba(220, 60, 60, 0.35);
+    border-radius: 16px;
+    padding: 32px 28px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  }
+
+  &__modal-text {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+  }
+
+  &__modal-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__modal-btn {
+    flex: 1;
+    font-family: $font-family-base;
+    font-size: 15px;
+    padding: 11px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+
+    &--confirm {
+      background: linear-gradient(135deg, #c0392b, #e74c3c);
+      color: #fff;
+      &:hover { opacity: 0.88; }
+    }
+
+    &--cancel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.6);
+      &:hover { background: rgba(255, 255, 255, 0.14); }
+    }
+  }
+
+  &__back {
+    font-family: $font-family-base;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.35);
+    background: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: color 0.15s;
+    padding: 8px 20px;
+
+    &:hover { color: rgba(255, 255, 255, 0.7); }
+  }
+}

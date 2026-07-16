@@ -1,0 +1,20 @@
+.fatigue-blur {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999999;
+
+  &__orb {
+    position: absolute;
+    width: 1500px;
+    height: 1500px;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.01) 10%, rgba(255, 255, 255, 0) 100%, transparent 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    mask-image: radial-gradient(circle, black 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle, black 0%, transparent 100%);
+    transition: opacity 1.6s ease;
+  }
+}

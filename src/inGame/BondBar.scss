@@ -1,0 +1,54 @@
+@use '../styles/variables' as *;
+
+.bond-bar {
+  position: absolute;
+  width: 300px;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: $radius-md;
+  padding: 14px 16px;
+  z-index: 5;
+  user-select: none;
+  cursor: grab;
+  min-height: 80px;
+
+  &--dragging {
+    cursor: grabbing;
+    opacity: 0.9;
+  }
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    font-family: $font-family-base;
+    font-size: 20px;
+    color: $color-text-muted;
+    letter-spacing: 0.02em;
+  }
+
+  &__percent {
+    font-family: $font-family-base;
+    font-size: 20px;
+    color: rgba(255, 180, 210, 0.9);
+  }
+
+  &__track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ff9ecb 0%, #ff9ecb 100%);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+}

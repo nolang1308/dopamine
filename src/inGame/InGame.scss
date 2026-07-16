@@ -1,0 +1,331 @@
+@use '../styles/variables' as *;
+
+@keyframes vpn-glow-pulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.in-game {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: $color-background;
+
+  &__desktop {
+    flex: 1;
+    position: relative;
+    background-size: 110px 120px, cover;
+    background-position: 16px 16px, center;
+    background-repeat: repeat, no-repeat;
+
+    &--dragging {
+      cursor: grabbing;
+      * { cursor: grabbing !important; }
+    }
+  }
+
+  &__rubber-band {
+    position: absolute;
+    border: 1px solid rgba(140, 170, 255, 0.7);
+    background: rgba(120, 150, 255, 0.1);
+    pointer-events: none;
+    z-index: 20;
+    border-radius: 2px;
+  }
+
+  // ── 해금 모달 ──────────────────────────────────────
+  &__unlock-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+
+    &--visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &__unlock-modal {
+    position: relative;
+    background: linear-gradient(160deg, #12101a 0%, #0a0910 100%);
+    //border: 1px solid rgba(180, 140, 255, 0.35);
+    border-radius: 22px;
+    padding: 32px 28px 26px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow:
+      0 0 0 1px rgba(180, 140, 255, 0.08),
+      0 40px 80px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transform: translateY(24px) scale(0.94);
+    opacity: 0;
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.3, 0.64, 1);
+
+    &--visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  &__unlock-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    font-family: inherit;
+
+    &:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+  }
+
+  &__unlock-icon-wrap {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-top: 4px;
+  }
+
+  &__unlock-icon-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: blur(10px) brightness(0.45);
+    display: block;
+  }
+
+  &__unlock-icon-lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+
+  &__unlock-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.71);
+    letter-spacing: 6px;
+  }
+
+  &__unlock-desc {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.71);
+    margin: -6px 0 0;
+    text-align: center;
+  }
+
+  &__unlock-cost-row,
+  &__unlock-balance-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+
+  &__unlock-cost-label,
+  &__unlock-balance-label {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  &__unlock-cost-value {
+    font-size: 16px;
+    font-weight: 800;
+    color: #c8a0ff;
+  }
+
+  &__unlock-balance-value {
+    font-size: 16px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.85);
+
+    &--short { color: #ff6b6b; }
+  }
+
+  &__unlock-error {
+    font-size: 12px;
+    color: #ff6b6b;
+    margin: -6px 0 0;
+  }
+
+  &__unlock-actions {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  &__unlock-cancel {
+    flex: 1;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s;
+
+    &:hover { background: rgba(255, 255, 255, 0.12); }
+  }
+
+  &__unlock-confirm {
+    flex: 2;
+    height: 46px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7b3fff 0%, #7b3fff 50%, #7b3fff 100%);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px rgba(140, 80, 255, 0.4);
+    transition: filter 0.12s, transform 0.1s;
+
+    &:hover:not(:disabled) { filter: brightness(1.12); }
+    &:active:not(:disabled) { transform: scale(0.97); }
+
+    &--disabled {
+      opacity: 0.32;
+      cursor: default;
+      box-shadow: none;
+    }
+  }
+
+  &__vpn-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow:
+        inset 0 0 100px rgba(80, 220, 120, 0.85),
+        inset 0 0 220px rgba(80, 220, 120, 0.45);
+      animation: vpn-glow-pulse 2.4s ease-in-out infinite;
+    }
+
+    &--on {
+      opacity: 1;
+    }
+  }
+
+  &__drop-hint {
+    position: absolute;
+    width: 96px;
+    height: 106px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  // ── 자산 되돌리기 확인 오버레이 ──────────────────
+  &__revert-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(0, 0, 0, 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    animation: revert-fade-in 0.22s ease;
+  }
+
+  &__revert-question {
+    font-size: 34px;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.6;
+  }
+
+  &__revert-actions {
+    display: flex;
+    gap: 80px;
+  }
+
+  &__revert-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    font-family: $font-family-base;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: color 0.15s;
+    padding: 0;
+
+    &:hover { color: #fff; text-decoration: underline; }
+
+    &--no {
+      color: rgba(255, 255, 255, 0.4);
+      &:hover { color: rgba(255, 255, 255, 0.65); text-decoration: underline; }
+    }
+  }
+
+  @keyframes revert-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  &__sleep-fade {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 10000;
+    pointer-events: none;
+
+    &--dark {
+      opacity: 1;
+    }
+  }
+}
+

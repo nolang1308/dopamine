@@ -1,0 +1,81 @@
+@use '../../styles/variables' as *;
+
+@keyframes tooltip-in-up   { from { opacity:0; transform:translateY(6px)  } to { opacity:1; transform:translateY(0) } }
+@keyframes tooltip-in-down { from { opacity:0; transform:translateY(-6px) } to { opacity:1; transform:translateY(0) } }
+@keyframes tooltip-in-right{ from { opacity:0; transform:translateX(-6px) } to { opacity:1; transform:translateX(0) } }
+@keyframes tooltip-in-left { from { opacity:0; transform:translateX(6px)  } to { opacity:1; transform:translateX(0) } }
+
+.tooltip {
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: $font-family-base;
+  font-size: 20px;
+  line-height: 1.65;
+  white-space: pre;
+  position: relative;
+  min-width: 120px;
+  z-index: 1100;
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  &--up    { animation: tooltip-in-up    0.18s ease forwards; }
+  &--down  { animation: tooltip-in-down  0.18s ease forwards; }
+  &--right { animation: tooltip-in-right 0.18s ease forwards; }
+  &--left  { animation: tooltip-in-left  0.18s ease forwards; }
+
+  // ── 꼬리 ─────────────────────────────────────
+  // 말풍선이 위 → 꼬리가 아래
+  &--up::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: #fff;
+    border-bottom: 0;
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.06));
+  }
+
+  // 말풍선이 아래 → 꼬리가 위
+  &--down::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-bottom-color: #fff;
+    border-top: 0;
+    filter: drop-shadow(0 -2px 1px rgba(0, 0, 0, 0.06));
+  }
+
+  // 말풍선이 오른쪽 → 꼬리가 왼쪽 (◄)
+  &--right::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+    border: 8px solid transparent;
+    border-right-color: #fff;
+    border-left: 0;
+    filter: drop-shadow(-2px 0 1px rgba(0, 0, 0, 0.06));
+  }
+
+  // 말풍선이 왼쪽 → 꼬리가 오른쪽 (►)
+  &--left::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    border: 8px solid transparent;
+    border-left-color: #fff;
+    border-right: 0;
+    filter: drop-shadow(2px 0 1px rgba(0, 0, 0, 0.06));
+  }
+}
